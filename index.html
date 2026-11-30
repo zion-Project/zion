@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zion Rehabilitation Center</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===============================
+       Base + Design Tokens
+       =============================== */
+    :root{
+      --bg: #000;
+      --panel: #111;
+      --muted: #999;
+      --text: #f0f4f8;
+      --brand: #c2ff00; /* neon green */
+      --brand-dk: #b7f200;
+      --accent: #27ae60; /* green for sections */
+      --shadow: 0 6px 15px rgba(0,0,0,.4);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --maxw: 1000px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Libertinus Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit}
+
+    /* ===============================
+       Header
+       =============================== */
+    .site-header{
+      position: relative;
+      background:#000;
+      padding: 18px 16px 10px;
+      text-align:center;
+    }
+    .site-header .logo{
+      position:absolute;left:16px;top:12px;width:120px;height:auto;z-index:2;
+    }
+    .site-header h1{
+      font-family:'Libertinus Sans',sans-serif;
+      font-size: clamp(30px, 5.5vw, 64px);
+      margin:0;
+      letter-spacing:.5px;
+    }
+
+    /* Social icons + phone (top-right) */
+    .social-header{
+      position:absolute;right:12px;top:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px
+    }
+    .social-header .icons a{color:var(--brand);font-size:20px;margin-left:12px;text-decoration:none;transition:.25s}
+    .social-header .icons a:hover{color:#fff}
+    .social-header .phone{font-size:14px;line-height:1}
+    .social-header .phone .label{color:#cbd5e1;font-weight:700;margin-right:6px}
+    .social-header .phone .number{color:#fff;font-weight:800;letter-spacing:.4px;text-decoration:none}
+    .social-header .phone .number:hover{color:var(--brand)}
+
+    /* Nav */
+    .site-nav{display:flex;justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+    .site-nav a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:6px;transition:.2s}
+    .site-nav a:hover{color:#000;background:var(--brand)}
+
+    /* ===============================
+       Hero (4-column image strip that fades in)
+       =============================== */
+    .hero{display:flex;height: clamp(200px, 45vw, 420px);overflow:hidden;border-radius:10px;box-shadow:var(--shadow);max-width:1500px;margin:18px auto}
+    .hero img{width:25%;height:100%;object-fit:cover;opacity:0;animation:slideFadeIn 1s forwards}
+    .hero img:nth-child(1){animation-delay:0s}
+    .hero img:nth-child(2){animation-delay:.25s}
+    .hero img:nth-child(3){animation-delay:.5s}
+    .hero img:nth-child(4){animation-delay:.75s}
+    @keyframes slideFadeIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+
+    /* ===============================
+       Background / About band with overlay
+       =============================== */
+    .background-section{
+      position:relative;
+      background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url("your-image-url.jpg");
+      background-position:center; background-size:cover; background-repeat:no-repeat;
+      padding: 40px 12px; border-radius:var(--radius);
+      text-align:center; max-width:var(--maxw); margin:20px auto 0;
+    }
+    .about-description{max-width:var(--maxw);margin:20px auto 0;padding:18px 16px;background:rgba(0,0,0,.45);border-radius:var(--radius-sm);text-align:left}
+    .about-description h3{margin:0 0 8px;font-size:22px;color:var(--brand)}
+    .about-description p{margin:0;line-height:1.7;color:var(--text);font-size:16px}
+
+    /* ===============================
+       Vision & Mission
+       =============================== */
+    .vision-mission{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:var(--maxw);margin:40px auto;padding:0 12px}
+    .vision-card{background:#1e1e1e;color:#ccc;padding:26px 22px;border-radius:var(--radius);flex:1 1 360px;box-shadow:0 8px 20px rgba(0,0,0,.6);min-width:280px}
+    .vision-card .quote{color:var(--accent);font-weight:900;font-size:48px;line-height:.6;margin-bottom:8px}
+    .vision-card h3{color:var(--accent);font-family:'Libertinus Sans',sans-serif;font-size:22px;margin:0 0 8px;letter-spacing:.5px}
+    .vision-card p{margin:0;color:#aaa;line-height:1.55}
+
+    /* ===============================
+       Services Cards
+       =============================== */
+    #services{background:#000;padding:36px 12px;max-width:var(--maxw);margin:0 auto;border-radius:var(--radius)}
+    #services h2{text-align:center;margin:0 0 20px;font-family:'Libertinus Sans',sans-serif;font-size:30px}
+    .service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#111;color:#fff;border-radius:10px;box-shadow:0 4px 12px rgba(255,255,255,.08);transition:.25s;display:flex;flex-direction:column;overflow:hidden}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(255,255,255,.22)}
+    .card img{height:200px;object-fit:cover;cursor:pointer;} /* added cursor */
+    .card .meta{font-size:13px;color:#ccc;margin:12px 16px 0}
+    .card h3{color:var(--brand);margin:8px 16px 8px}
+    .card p{margin:0 16px 12px;font-size:15px}
+    .extra-description{display:none;font-size:14px;margin:0 16px 14px;color:#ddd}
+    .read-more{display:block;margin:0 16px 16px;font-weight:700;color:#fff;cursor:pointer}
+    .read-more:hover{color:#f39c12}
+
+    @media (max-width: 960px){.service-cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.service-cards{grid-template-columns:1fr}}
+
+    /* ===============================
+       IMAGE POPUP MODAL (ADDED)
+       =============================== */
+    .image-modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      background:rgba(0,0,0,.85);
+      justify-content:center;
+      align-items:center;
+      padding:18px;
+    }
+    .image-modal img{
+      max-width:90%;
+      max-height:90%;
+      border-radius:12px;
+      box-shadow:0 0 30px rgba(255,255,255,.25);
+    }
+    .image-close{
+      position:absolute;
+      top:14px;
+      right:20px;
+      font-size:40px;
+      color:#fff;
+      cursor:pointer;
+      line-height:1;
+      user-select:none;
+    }
+
+    /* ===============================
+       Facility Features on Image Background
+       =============================== */
+    .facility-section{
+      position:relative; background-image:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url("image 22.jpg");
+      background-size:cover; background-position:center; background-repeat:no-repeat;
+      padding: 48px 16px; color:#fff; border-radius:var(--radius); max-width:1300px; margin:20px auto;
+      display:flex;flex-wrap:wrap;gap:24px;justify-content:center
+    }
+    .facility-box{width:280px;color:#ddd;text-align:left;background:rgba(0,0,0,.35);padding:16px;border-radius:10px}
+    .facility-box i{font-size:34px;color:var(--brand);margin-bottom:12px}
+    .facility-box h3{color:#fff;font-weight:700;font-size:18px;margin:0 0 8px}
+    .facility-box p{font-size:14px;line-height:1.6;margin:0}
+    @media (max-width:768px){.facility-box{width:100%;text-align:center}}
+
+    /* ===============================
+       Co-Founder Section (image + text)
+       =============================== */
+    .facility-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;background:#0e0e0e;padding:38px 16px;border-radius:var(--radius);max-width:1300px;margin:24px auto}
+    .facility-text{flex:1 1 460px;color:#ccc}
+    .facility-text h2{color:#fff;font-size:clamp(22px,3.5vw,36px);margin:0 0 14px;font-weight:900}
+    .facility-text h3{color:var(--brand);margin:18px 0 8px}
+    .facility-text ul{list-style:disc;padding-left:20px;margin:0}
+    .facility-text li{margin-bottom:8px}
+    .facility-text li::marker{color:var(--brand)}
+    .facility-image{flex:1 1 300px;max-width:300px}
+    .facility-image img{width:100%;border-radius:10px}
+
+    /* ===============================
+       Gallery Carousel (scrollable row)
+       =============================== */
+    #gallery{background:#111;padding:24px 16px;max-width:var(--maxw);margin:24px auto;border-radius:var(--radius);box-shadow:0 2px 5px rgba(0,0,0,.5);position:relative}
+    #gallery h2{text-align:center;margin:0 0 14px;color:#eee;font-weight:700;letter-spacing:1px}
+    .carousel-container{position:relative;overflow:hidden}
+
+	
+    .carousel-track{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:8px}
+    .carousel-track::-webkit-scrollbar{display:none}
+    .carousel-track img{width:23%;min-width:220px;border-radius:10px;cursor:pointer;user-select:none;transition:.25s;object-fit:cover;height:180px}
+    .carousel-track img:hover{transform:scale(1.04)}
+    .carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);background:var(--brand);border:none;border-radius:50%;width:40px;height:40px;font-size:22px;color:#000;cursor:pointer;opacity:.9;user-select:none;z-index:2;transition:.2s}
+    .carousel-arrow:hover{opacity:1}
+    .carousel-arrow.left{left:6px}
+    .carousel-arrow.right{right:6px}
+
+    /* ===============================
+       Video Gallery
+       =============================== */
+    #videos{background:#111;padding:26px 16px;max-width:var(--maxw);margin:24px auto;border-radius:var(--radius);color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+    #videos h2{text-align:center;margin:0 0 16px;color:#eee;font-weight:700;letter-spacing:1px}
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .video{aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+    .video iframe,.video video{width:100%;height:100%;border:0;display:block}
+    @media (max-width: 960px){.video-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.video-grid{grid-template-columns:1fr}}
+
+    /* ===============================
+       Donation Card (with background image tint)
+       =============================== */
+    .donation{background-color:var(--accent);background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)), url("image 21.avif");background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:multiply;color:#fff;border-radius:var(--radius);padding:34px 16px;text-align:center;max-width:600px;margin:28px auto 0}
+    .donation h2{margin:0 0 8px}
+    .donation p{margin:0 0 14px}
+    .donation button{background:var(--brand);color:#000;border:none;border-radius:10px;font-weight:700;padding:14px 28px;box-shadow:0 8px 20px rgba(194,255,0,.25);transition:.15s}
+    .donation button:hover{background:var(--brand-dk);transform:translateY(-2px);box-shadow:0 12px 28px rgba(194,255,0,.35)}
+    .donation button:active{transform:translateY(0);box-shadow:0 6px 14px rgba(194,255,0,.25)}
+
+    /* ===============================
+       Footer
+       =============================== */
+    .custom-footer{background:#0e0e0e;color:#ccc;padding:44px 16px 18px}
+    .footer-container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;max-width:1300px;margin:0 auto}
+    .footer-column{flex:1 1 200px;min-width:200px}
+    .logo-column h2{font-size:24px;line-height:1.1;color:#fff;margin:0}
+    .logo-column .highlight{color:var(--brand);font-weight:700}
+    .logo-column p{font-size:14px;color:#aaa;margin:12px 0}
+    .footer-column h4{color:#fff;font-weight:700;margin:0 0 10px}
+    .footer-column ul{list-style:none;margin:0;padding:0}
+    .footer-column li{margin-bottom:8px}
+    .footer-column a{color:#aaa;text-decoration:none;font-size:14px}
+    .footer-column a:hover{color:var(--brand)}
+    .social-icons a{display:inline-block;margin-right:10px;font-size:20px;color:var(--brand);text-decoration:none}
+    .social-icons a:hover{color:#fff}
+    .subscribe-column input[type=email]{width:100%;padding:10px;border:none;margin-bottom:10px;background:#111;color:#fff;border-radius:6px}
+    .subscribe-column button{background:var(--brand);color:#000;padding:10px 20px;border:none;font-weight:700;cursor:pointer;width:100%;border-radius:6px}
+    .footer-bottom{text-align:center;border-top:1px solid #222;margin-top:26px;padding-top:14px;font-size:13px;color:#777}
+
+    /* ===============================
+       Modals (your existing)
+       =============================== */
+    .modal{display:none;position:fixed;z-index:50;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.55);padding:20px}
+    .modal-content{background:#111;color:#fff;max-width:640px;margin:60px auto;padding:22px;border-radius:12px;box-shadow:var(--shadow)}
+    .close{float:right;font-size:28px;font-weight:700;cursor:pointer;color:#aaa}
+    .close:hover{color:#fff}
+
+    /* ===============================
+       Small-Screen Tweaks
+       =============================== */
+    @media (max-width:768px){
+      .social-header{right:8px;top:10px}
+      .social-header .icons a{font-size:18px;margin-left:10px}
+      .social-header .phone{font-size:12px}
+      .site-nav{gap:10px}
+      .carousel-track img{width:80%;height:auto}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <img src="your-image-url.jpg" alt="Zion Rehabilitation Center logo" class="logo" />
+
+    <div class="social-header">
+      <div class="icons">
+        <a href="#" title="Facebook" onclick="window.open('https://www.facebook.com','_blank')"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram" onclick="window.open('https://www.instagram.com','_blank')"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="YouTube" onclick="window.open('https://www.youtube.com/@ZionRehabilitationCenter','_blank')"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="phone">
+        <span class="label">Phone:</span>
+        <a class="number" href="tel:+94767093265">+94 (76) 70 93265</a><br><br>
+        <a class="number" href="tel:+94763193265">+94 (76) 31 93 265</a>
+      </div>
+    </div>
+
+    <h1>Zion Rehabilitation Center</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#background">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#videos">Videos</a>
+      <a href="#contact" onclick="openModal('contactModal')">Contact</a>
+      <a href="#donate" onclick="openModal('donateModal')">Donate</a>
+    </nav>
+  </header>
+
+  <!-- Hero (4 images) -->
+  <section class="hero" aria-label="Featured images">
+    <img src="Image 11(1).jpeg" alt="Therapy session" />
+    <img src="Image 68.jpeg" alt="Occupational therapy tools" />
+    <img src="Image 70(1).jpg" alt="Speech therapy practice" />
+    <img src="Image 32.jpeg" alt="Community support" />
+  </section>
+
+  <!-- Background / About -->
+  <section class="background-section" id="background">
+    <h2>Your Healing Journey Begins Here</h2>
+    <p>Experience the best in rehabilitation care. Our team is here to guide you through every step of your recovery.</p>
+
+    <div class="about-description" id="about-description">
+      <h3><center>Zion</center> </h3>
+      <p>
+        Zion Rehabilitation Center is a community-focused center dedicated to restoring health, dignity,
+        and independence. We provide integrated services across physical, occupational, and speech therapy,
+        residential rehabilitation, family counseling, art &amp; music therapy, nutrition &amp; wellness,
+        medically supervised detox, and life-skills training. Our approach blends evidence-based practice,
+        personalized care plans, and (when desired) spiritual support. We partner closely with families and
+        guide clients from intake through aftercare to support lasting recovery and a confident return to daily life.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vision-mission" aria-label="Vision and Mission">
+    <div class="vision-card">
+      <div class="quote">“</div>
+      <h3>MISSION</h3>
+      <p>To provide holistic services and Guiding individuals on the spiritual pathspiritual path to achieve mental, spiritual, and physical well-being, providing direction to move away from harmful behaviors, and showing the way to face tomorrow as a better person	.</p>
+    </div>
+    <div class="vision-card">
+      <div class="quote">“</div>
+      <h3>VISION</h3>
+      <p>Guiding the misguided and lost youth with the light of the right path, helping them integrate into life as good human beings in society, and paving the way to find light out of darkness.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section" aria-label="Our Services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+
+
+        <!-- ADDED onclick -->
+        <img src="Image 10.jpg" alt="Physical therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | August 01, 2025</p>
+        <h3>Physical Therapy</h3>
+        <p>Our physical therapy program focuses on restoring your strength, flexibility, and movement through evidence-based treatment plans. Whether you're recovering from surgery, injury, or dealing with chronic pain, our licensed therapists provide hands-on care and customized exercises tailored to your unique needs. We help reduce pain, improve balance and posture, and prevent future injuries. With ongoing support and progress tracking, we guide you every step of the way toward full recovery and long-term wellness. Our goal is to help you regain independence and return to your daily life with improved confidence and physical ability.</p>
+        <p class="extra-description">Includes personalized exercises, pain relief, and mobility support.</p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+      <div class="card">
+        <!-- ADDED onclick -->
+        <img src="Image 11.png" alt="Occupational therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | August 02, 2025</p>
+        <h3>Occupational Therapy</h3>
+        <p>Occupational therapy empowers individuals to regain independence in daily life tasks such as dressing, cooking, writing, and personal care. Our therapists assess your unique needs and create personalized plans to improve motor coordination, cognitive functioning, and sensory integration. Whether you're recovering from illness, injury, or managing a developmental or neurological condition, we focus on enhancing your ability to perform essential activities safely and confidently. We also provide adaptive techniques and tools to make everyday tasks easier. Our goal is to support you in living a more independent, productive, and fulfilling life—at home, at work, and in the community.</p>
+        <p class="extra-description">Focused on improving fine motor skills and adaptive techniques.</p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+      <div class="card">
+        <!-- ADDED onclick -->
+        <img src="Image 12.jpg" alt="Speech therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | August 03, 2025</p>
+        <h3>Speech Therapy</h3>
+        <p>Speech therapy focuses on enhancing communication skills and addressing speech, language, voice, and swallowing disorders. It helps individuals who have difficulty speaking clearly, understanding language, expressing themselves, or swallowing safely due to conditions like stroke, brain injury, autism, or developmental delays. Our therapists use personalized strategies including speech exercises, language development activities, and cognitive-communication techniques to improve fluency, articulation, and comprehension. We also provide training for alternative communication methods when needed. The goal is to empower each client to communicate confidently and effectively, improving their quality of life both socially and emotionally, in everyday situations.</p>
+        <p class="extra-description">Includes speech exercises, language development, and cognitive communication training.</p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facility Feature Grid (icons) -->
+  <section class="facility-section" aria-label="Facility Features">
+    <div class="facility-box">
+      <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
+      <h3>Life Skills Training Room</h3>
+      <p>Workshops for budgeting, communication, job prep.</p>
+    </div>
+    <div class="facility-box">
+      <i class="fas fa-dumbbell" aria-hidden="true"></i>
+      <h3>Training Equipment</h3>
+      <p>Achieve fitness goals with state-of-the-art equipment.</p>
+    </div>
+    <div class="facility-box">
+      <i class="fas fa-users" aria-hidden="true"></i>
+      <h3>Family Counseling Center</h3>
+      <p>Support spaces for families involved in recovery.</p>
+    </div>
+    <div class="facility-box">
+      <i class="fas fa-apple-alt" aria-hidden="true"></i>
+      <h3>Nutrition & Wellness</h3>
+      <p>Dietary guidance and healthy meal planning.</p>
+    </div>
+    <div class="facility-box">
+      <i class="fas fa-music" aria-hidden="true"></i>
+      <h3>Art & Music Therapy</h3>
+      <p>Creative therapy for emotional expression.</p>
+    </div>
+    <div class="facility-box">
+      <i class="fas fa-pills" aria-hidden="true"></i>
+      <h3>Medical Detox Unit</h3>
+      <p>Clinical detox under medical supervision.</p>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- Special Events (NOTE: your section id duplicates "services" - kept as-is, but recommended to change id) -->
+
+
+  <section id="services" class="section" aria-label="Our Services">
+
+    <h2>Special Events</h2>
+    <div class="service-cards">
+
+
+   <div class="card">
+        <!-- ADDED onclick -->
+
+        <img src="Image 10.jpg" alt="Physical therapy" onclick="openImage(this.src)" />
+
+        <p class="meta">Posted by Zion Rehab | August 14, 2025</p>
+        <h3>සභාපති තුමාගේ ජන්ම දිනය</h3>
+        <p>සභාපති තුමාගේ ජන්ම දිනය නිමිත්තෙන් 2026 ක් වූ ජනවාරි මස 14 වන දින ආයතන භූමිය තුල විශේෂිත ආරාධිත අමුත්තන්ගේ හා නේවාසිකයින්ගේ සහභාගීත්වයෙන් අති උත්කර්ෂවත් අයුරින් උපන්දිනය සමරණ ලදි.</p>
+        <p class="extra-description"></p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+
+   <div class="card">
+        <!-- ADDED onclick -->
+
+        <img src="Image 65.jpg" alt="Physical therapy" onclick="openImage(this.src)" />
+
+        <p class="meta">Posted by Zion Rehab | August 14, 2025</p>
+        <h3>සියෝන් සමඟ නත්තල්</h3>
+        <p>නාසරීය යේසුස් ක්‍රිස්තුස් වහන්සේගේ උපත සැමරීම සඳහා 2025 ක් වූ දෙසැම්බර් මස 26 වන දින විශේෂ ආරාධිත අමුත්තන්ගේ ද සියලුම නේවාසිකයන් හා ඔවුන්ගේ දෙමවිපියන්ගේ ද සහභාගීත්වයෙන් විවිධ ප්‍රසංගයක් සමගම නත්තල් සදයක් ද එදින දවස පුරා ආයතනය තුල පවත්වන ලදි.</p>
+        <p class="extra-description"></p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+      <div class="card">
+        <!-- ADDED onclick -->
+
+        <img src="Image 67.jpg" alt="Physical therapy"  onclick="openImage(this.src)"/>
+
+        <p class="meta">Posted by Zion Rehab | August 14, 2025</p>
+        <h3>සියෝන් සංවත්සරය </h3>
+        <p>වර්ෂ 2025 ක් වූ අගෝස්තු මස 14 වන දින ආයතනයේ තෙවන සංවත්සරය අති උත්කර්ෂවත් අන්ධමින් ආයතන භූමිය තුල විශේෂ ආරධිත අමුත්තන්ගේ සහභාගීත්වයෙන් ද සියලුම නේවාසිකයන් හා ඔවුන්ගේ දෙමාපියන්ගේ සහභාගීත්වයෙන් ද පවත්වන ලදි.</p>
+        <p class="extra-description"></p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+      <div class="card">
+        <!-- ADDED onclick -->
+        <img src="Image 68.jpg" alt="Occupational therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | January 01, 2026</p>
+        <h3>2026 නව වසර</h3>
+        <p>ලැබුවාවූ නව වසර නිමිත්තෙන් වර්ෂ 2026 ක් වූ ජනවාරි මස 01 වන දින නේවාසිකයින් හට විශේෂ භෝජන සංග්‍රහයක් පිළිගන්වමින්, ඔවුන්ගේ මානසික නිදහස හ සතුට වෙනුවෙන් සන්ධ්‍යා කාලයේ ආයතනය තුල සුහඳ හමුවක් පවත්වන ලදි.</p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+      <div class="card">
+        <!-- ADDED onclick -->
+        <img src="Image 63.jpg" alt="Speech therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | August 03, 2025</p>
+        <h3>සියෝන් වෙසක් 2025</h3>
+        <p>වර්ෂ 2025 ක් වූ වෙසක් මස ගෞතම බුදු රජාණන් වහන්සේ ගේ තෙමඟුල සිහිපත් කිරීම වෙනුවෙන් නේවාසික සහෝදරයන් එක්ව සියෝන් ආයතන භූමිය අලංකාර කරන ලදි.</p>
+        <p class="extra-description">  </p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+
+ <div class="card">
+        <!-- ADDED onclick -->
+        <img src="image 50.jpg" alt="Occupational therapy" onclick="openImage(this.src)" />
+        <p class="meta">Posted by Zion Rehab | January 01, 2026</p>
+        <h3>සියෝන් බක් මහ උළෙල 2025</h3>
+        <p>2025 ක් වූ බක් මස 13,14 යන දෙදින ආයතනය තුල සිංහලාලුත් අවුරුදු චාරිත්‍ර හා එයට සමගාමීව අලුත් අවුරුදු උත්සවයක් සහ DJ ප්‍රසංගයක් අති උත්කර්ශවත් අන්දමින් සිදු කරන ලදි.</p>
+        <span class="read-more" onclick="toggleDescription(this)">READ MORE</span>
+      </div>
+
+
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- Gallery -->
+  <section id="gallery" aria-label="Photo Gallery">
+    <h2>සභාපති තුමාගේ ජන්ම දිනය</h2>
+    <div class="carousel-container">
+      <button class="carousel-arrow left" onclick="scrollCarousel(-1)" aria-label="Scroll left">&#8249;</button>
+      <div class="carousel-track" id="carouselTrack">
+        <img src="Image 67.jpg" alt="Community activity" onclick="openImage(this.src)" />
+        <img src="Image 64.jpg" alt="Community activity" onclick="openImage(this.src)" />
+        <img src="Image 62.jpg" alt="Community activity" onclick="openImage(this.src)"  />
+        <img src="Image 63.jpg" alt="Therapy room" onclick="openImage(this.src)" />
+        <img src="Image 61.jpg" alt="Occupational tools" onclick="openImage(this.src)" />
+        <img src="Image 65.jpg" alt="Speech session" onclick="openImage(this.src)"  />
+        <img src="Image 66.jpg" alt="Center exterior" onclick="openImage(this.src)" />
+        <img src="Image 60.jpg" alt="Center exterior" onclick="openImage(this.src)" />
+      </div>
+
+     <button class="carousel-arrow right" onclick="scrollCarousel(1)" aria-label="Scroll right">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" aria-label="Photo Gallery">
+    <h2>සියෝන් සමඟ නත්තල්</h2>
+    <div class="carousel-container">
+      <button class="carousel-arrow left" onclick="scrollCarousel1(-1)" aria-label="Scroll left">&#8249;</button>
+      <div class="carousel-track" id="carouselTrack1">
+        <img src="Image 40.png" alt="Community activity" onclick="openImage(this.src)" />
+        <img src="Image 40.png" alt="Community activity" />
+        <img src="Image 33.jpg" alt="Community activity" />
+        <img src="Image 10.jpg" alt="Therapy room" />
+        <img src="Image 11.png" alt="Occupational tools" />
+        <img src="Image 12.jpg" alt="Speech session" />
+        <img src="Image 30.jpg" alt="Center exterior" />
+        <img src="Image 34.jpg" alt="Center exterior" />
+      </div>
+
+     <button class="carousel-arrow right" onclick="scrollCarousel1(1)" aria-label="Scroll right">&#8250;</button>
+    </div>
+
+
+  <h2>Gallery</h2>
+    <div class="carousel-container">
+      <button class="carousel-arrow left" onclick="scrollCarousel2(-1)" aria-label="Scroll left">&#8249;</button>
+      <div class="carousel-track" id="carouselTrack2">
+        <img src="Image 40.png" alt="Community activity" onclick="openImage(this.src)" />
+        <img src="Image 40.png" alt="Community activity" />
+        <img src="Image 33.jpg" alt="Community activity" />
+        <img src="Image 10.jpg" alt="Therapy room" />
+        <img src="Image 11.png" alt="Occupational tools" />
+        <img src="Image 12.jpg" alt="Speech session" />
+        <img src="Image 30.jpg" alt="Center exterior" />
+        <img src="Image 34.jpg" alt="Center exterior" />
+      </div>
+
+     <button class="carousel-arrow right" onclick="scrollCarousel2(1)" aria-label="Scroll right">&#8250;</button>
+    </div>
+
+
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Videos -->
+  <section id="videos" aria-label="Video Gallery">
+    <h2>Video Gallery</h2>
+    <div class="video-grid">
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/gFnKOr5DTAI" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/fRoFj389gQk" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/ntSs3Exr1QE" title="Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Co-Founder -->
+  <section class="facility-intro" aria-label="Co-Founder">
+    <div class="facility-text">
+      <h2>CO-FOUNDER</h2>
+      <p><strong>Mr. Manoj De Silva</strong></p>
+      <p>Mr. Manoj De Silva is a visionary leader and compassionate advocate for recovery and second chances. As the co-founder of Zion Rehabilitation Center, he brings years of experience in community service, counseling, and spiritual guidance. Driven by a deep commitment to helping individuals overcome addiction and restore their lives, Mr. De Silva plays a central role in shaping the center's mission and programs.</p>
+      <p>His leadership is rooted in empathy, faith, and hands-on involvement with every stage of the rehabilitation process—from intake and therapy to reintegration and aftercare. Known for his motivational speaking and personal mentorship, Mr. De Silva continues to inspire clients and staff alike through his unwavering dedication to healing and transformation.</p>
+      <h3>Guided by Compassion: Programs Led by Mr. De Silva</h3>
+      <ul>
+        <li>Personalized Counseling</li>
+        <li>Family Support Programs</li>
+        <li>Residential Rehabilitation</li>
+        <li>Life Skills & Recovery Education</li>
+        <li>Motivational Talks</li>
+        <li>Aftercare & Follow-Up Support</li>
+      </ul>
+    </div>
+    <div class="facility-image">
+      <img src="image 14.png" alt="Co-founder portrait" />
+    </div>
+  </section>
+
+  <!-- Certificate -->
+  <section class="facility-intro" aria-label="Co-Founder">
+    <div class="facility-text">
+      <h2>CERTIFICATE OF NATIONAL DANGEROUS DRUGS CONTROL BOARD </h2>
+      <p><h3>Registration No: 07/N/2025/DPTC</h3></p>
+      <p><strong>Drug Dependent Persons (Treatment & Rehabilitation) Act No. 54 of 2007</strong></p>
+      <p>License issued in accordance with the regulations published in the Extraordinary Gazette Notification No. 1653/19 and dated 12ᵗʰ May 2010, for the Private Treatment & Rehabilitation Centers.</p>
+      <p>The authorization is hereby granted to A. K. Manoj Kawshan de Silva of
+74/A, Kaluwarippuwa, Katana, to conduct a Treatment and Rehabilitation Center for the care and rehabilitation of the Drug Dependent Persons in the name of “ZION” Treatment and Rehabilitation Center from 25ᵗʰ November 2025 to 25ᵗʰ November 2027.</p>
+    </div>
+    <div class="facility-image">
+      <img src="image 41.png" alt="Co-founder portrait" onclick="openImage(this.src)"/>
+    </div>
+  </section>
+
+  <!-- Certificate 2 -->
+  <section class="facility-intro" aria-label="Co-Founder">
+    <div class="facility-text">
+      <h2>අන්තරායකර ඖෂධ පාලක ජාතික මණ්ඩලය </h2>
+      <p><h3>ලියාපදින්චි අංකය: 07/N/2025/DPTC</h3></p>
+      <p><strong>2007 අංක 54 දරණ ඖෂධ වලට ඇබ්බැහි වූ තැනැත්තන් ( ප්‍රතිකාර හා පුනරුත්ථාපනය ) පිළිබඳ පනත</strong></p>
+      <p>2010 මැයි 12 දින අංක 1653/19 දරණ අති විශේෂ ගැසට් පත්‍රය මඟින් ප්‍රකාශිත නියෝග අනුව පෞද්ගලික ප්‍රතිකාර මධ්‍යස්ථාන සඳහා නිකුත් කරන බලපත්‍රයයි.</p>
+      <p>74/A, නැ.කලුවාරිප්පුව, කටාන. යන ස්ථානයේ "සියෝන්" නමින් මත්ද්‍රව්‍ය භාවිතයට ඇබ්බැහි වූවන් සඳහා ප්‍රතිකාර හා පුනරුත්ථාපන  මධ්‍යස්ථානයක් පවත්වා ගෙන යාම සඳහා 2025.11.15 දින සිට 2027.11.25 දක්වා සියෝන් මධ්‍යස්ථානයෙහි අධ්‍යක්ෂ ධූරය දරන ඒ. කේ. මනෝජ් කෞෂාන් ද සිල්වා මහතා වෙත මෙයින් අනුමැතිය ලබා දෙනු ලැබේ.</p>
+    </div>
+    <div class="facility-image">
+      <img src="image 40.png" alt="Co-founder portrait" onclick="openImage(this.src)" />
+    </div>
+  </section>
+
+  <!-- Donate -->
+  <section id="donate" class="donation" aria-label="Donate">
+    <h2>Support Our Mission</h2>
+    <p>Your contribution helps us transform lives through holistic rehabilitation care. Every donation, big or small, makes a difference.</p>
+    <button onclick="openModal('donateModal')">DONATE NOW</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="custom-footer">
+    <div class="footer-container">
+      <div class="footer-column logo-column">
+        <h2><span class="highlight">ZION</span><br/>Rehabilitation Center</h2>
+        <p>We provide holistic rehab services with compassion, innovation, and dedication to your recovery journey.</p>
+        <div class="social-icons">
+          <a href="#" title="Facebook" onclick="window.open('https://www.facebook.com', '_blank')"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Instagram" onclick="window.open('https://www.instagram.com', '_blank')"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" title="YouTube" onclick="window.open('https://www.youtube.com/@ZionRehabilitationCenter', '_blank')"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#background">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#videos">Videos</a></li>
+        </ul>
+        </br>
+        <a class="number" href="tel:+94767093265">HOTLINE +94 (76) 70 93265</a><br><br>
+        <a class="number" href="tel:+94763193265">+94 (76) 31 93 265</a> <br><br>
+        <a class="email" href="zrehabilitationcenter@gmail.com"> E-MAIL <br>zrehabilitationcenter@gmail.com</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Policies</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Workshops</a></li>
+          <li><a href="#">Outreach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column subscribe-column">
+        <h4>Subscribe for Updates</h4>
+        <p>Join our newsletter to receive the latest news and events.</p>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing!')">
+          <input type="email" placeholder="Email*" required />
+          <button type="submit">SUBSCRIBE</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Zion Rehabilitation Center. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- YOUR EXISTING MODALS -->
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('aboutModal')" aria-label="Close">&times;</span>
+      <h2 id="aboutTitle">About Us</h2>
+      <p>Welcome to Zion Rehabilitation Center — your partner in health and healing.</p>
+    </div>
+  </div>
+
+  <div id="servicesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="servicesTitle">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('servicesModal')" aria-label="Close">&times;</span>
+      <h2 id="servicesTitle">Our Services</h2>
+      <p>Explore the wide range of therapies and programs we offer.</p>
+    </div>
+  </div>
+
+  <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('contactModal')" aria-label="Close">&times;</span>
+      <h2 id="contactTitle">Contact Us</h2>
+      <p>Get in touch to learn more or schedule an appointment.</p>
+    </div>
+  </div>
+
+  <div id="donateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('donateModal')" aria-label="Close">&times;</span>
+      <img src="Image 20.png" alt="Donation QR or Details" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px" />
+    </div>
+  </div>
+
+  <!-- IMAGE POPUP MODAL (ADDED) -->
+  <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <span class="image-close" onclick="closeImage()" aria-label="Close image">&times;</span>
+    <img id="popupImage" alt="Preview" />
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Simple toggle for "Read More"
+    function toggleDescription(el){
+      const desc = el.previousElementSibling;
+      const isOpen = desc.style.display === 'block';
+      desc.style.display = isOpen ? 'none' : 'block';
+      el.textContent = isOpen ? 'READ MORE' : 'READ LESS';
+    }
+
+
+
+
+
+
+
+    // Carousel scroll
+    function scrollCarousel(direction){
+      const track = document.getElementById('carouselTrack');
+      const amount = track.clientWidth * 0.8;
+      track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    }
+
+  // Carousel scroll
+    function scrollCarousel1(direction){
+      const track = document.getElementById('carouselTrack1');
+      const amount = track.clientWidth * 0.8;
+      track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    }
+
+ // Carousel scroll
+    function scrollCarousel2(direction){
+      const track = document.getElementById('carouselTrack2');
+      const amount = track.clientWidth * 0.8;
+      track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    }
+
+
+
+
+
+
+
+    // Modals (your existing)
+    function openModal(id){ document.getElementById(id).style.display='block'; }
+    function closeModal(id){ document.getElementById(id).style.display='none'; }
+    window.addEventListener('click', (e)=>{
+      ['aboutModal','servicesModal','contactModal','donateModal'].forEach(id=>{
+        const m = document.getElementById(id);
+        if(e.target === m){ m.style.display='none'; }
+      });
+
+      // Close image modal when clicking the dark background
+      const imgModal = document.getElementById('imageModal');
+      if(e.target === imgModal){ closeImage(); }
+    });
+
+    /* ===============================
+       IMAGE POPUP FUNCTIONS (ADDED)
+       =============================== */
+    function openImage(src){
+      const modal = document.getElementById('imageModal');
+      const img = document.getElementById('popupImage');
+      img.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeImage(){
+      document.getElementById('imageModal').style.display = 'none';
+    }
+
+    // Optional: close image popup with ESC
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        closeImage();
+      }
+    });
+
+
+
+
+
+  </script>
+</body>
+</html>
